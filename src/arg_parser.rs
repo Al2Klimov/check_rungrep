@@ -50,7 +50,7 @@ fn parse_args(args: &mut dyn Iterator<Item = OsString>) -> Result<Args, ParseArg
                     exe: require_noempty(args.next(), ExpectedArg::Exe)?,
                     args: args.collect(),
                     conditions,
-                })
+                });
             }
             _ => return Err(ParseArgsError::UnknownParam),
         }
