@@ -1,5 +1,5 @@
+use crate::pcre::Regex;
 use crate::plugin::Perfdat;
-use regex::bytes::Regex;
 use std::ffi::OsString;
 use std::str::Utf8Error;
 
@@ -29,7 +29,7 @@ pub(crate) enum ParseArgsError {
     UnknownParam,
     BadThreshold(ExpectedArg, crate::range::RangeError),
     UnknownMatcher,
-    BadRegex(regex::Error),
+    BadRegex(crate::pcre::Error),
 }
 
 #[derive(Clone)]

@@ -8,12 +8,16 @@ on:
       - .github/workflows/nix.yml
       - package.nix
       - Cargo.*
+      - build.rs
+      - wrapper.h
       - src/**
   pull_request:
     paths:
       - .github/workflows/nix.yml
       - package.nix
       - Cargo.*
+      - build.rs
+      - wrapper.h
       - src/**
   schedule:
     - cron: '42 23 * * 0'

@@ -7,12 +7,16 @@ on:
     paths:
       - .github/workflows/rust.yml
       - Cargo.*
+      - build.rs
+      - wrapper.h
       - src/**
       - tests/**
   pull_request:
     paths:
       - .github/workflows/rust.yml
       - Cargo.*
+      - build.rs
+      - wrapper.h
       - src/**
       - tests/**
   workflow_dispatch: { }
@@ -28,7 +32,6 @@ jobs:
         os:
           - ubuntu-latest
           - macos-latest
-          - windows-latest
 
     runs-on: ${{ matrix.os }}
 
@@ -42,6 +45,14 @@ jobs:
       - uses: dtolnay/rust-toolchain@v1
         with:
           toolchain: ${{ steps.rust-version.outputs.value }}
+
+      - run: sudo apt-get update && sudo apt-get install -y libpcre2-dev libclang-dev pkg-config
+        if: runner.os == 'Linux'
+        shell: bash
+
+      - run: brew install pcre2 pkgconf
+        if: runner.os == 'macOS'
+        shell: bash
 
       - run: cargo build --verbose
         shell: bash

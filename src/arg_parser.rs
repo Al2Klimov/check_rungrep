@@ -1,8 +1,8 @@
 use crate::cli::{Args, Condition, ExpectedArg, Matcher, ParseArgsError};
 use crate::cnt_iter::CounterIterator;
+use crate::pcre::Regex;
 use crate::plugin::{Perfdat, Thresholds};
 use crate::range::NagiosRange;
-use regex::bytes::Regex;
 use std::ffi::OsString;
 
 pub(crate) fn parse_cmdline<A>(
