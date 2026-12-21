@@ -16,7 +16,6 @@ name = "check_rungrep"
 version = "0.1.0"
 dependencies = [
  "humantime",
- "memchr",
  "nagios-range",
  "regex",
 ]
