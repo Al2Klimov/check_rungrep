@@ -4,7 +4,13 @@ The check plugin **check\_rungrep** monitors the result of a custom CLI command.
 
 ## Build
 
-Compile like any other Rust program: `cargo build -r`
+On Debian, install the build dependencies first:
+
+```
+apt-get install build-essential cargo libclang-dev libpcre2-dev pkg-config
+```
+
+Then compile like any other Rust program: `cargo build -r`
 
 Find the resulting binary directly under `target/release/`.
 
