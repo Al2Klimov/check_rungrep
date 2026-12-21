@@ -9,7 +9,6 @@ mod usage;
 use crate::cli::{Condition, Matcher};
 use crate::plugin::Check;
 use alerts::{ExecTime, ExitCode, Matches};
-use memchr::memmem::find_iter;
 use plugin::{Perfdat, Perfdata, State};
 use std::env::{args_os, set_current_dir, var_os};
 use std::io;
@@ -102,7 +101,7 @@ fn handle_matcher(
     thresholds: Perfdat,
 ) {
     let times = match &matcher {
-        Matcher::Literal(literal) => find_iter(data.as_slice(), literal).count(),
+        Matcher::Literal(literal) => count_literal(data.as_slice(), literal),
         Matcher::RegExp(regexp) => regexp.find_iter(data.as_slice()).count(),
     };
 
@@ -135,4 +134,25 @@ fn show_out(h1: &str, data: Vec<u8>) {
             panic!("failed printing to stdout: {err}");
         }
     }
+}
+
+fn count_literal(haystack: &[u8], needle: &[u8]) -> usize {
+    if needle.is_empty() {
+        return haystack.len() + 1;
+    }
+
+    let mut count = 0;
+    let mut pos = 0;
+
+    while let Some(rest) = haystack.get(pos..) {
+        match rest.windows(needle.len()).position(|w| w == needle) {
+            Some(i) => {
+                count += 1;
+                pos += i + needle.len();
+            }
+            None => break,
+        }
+    }
+
+    count
 }
