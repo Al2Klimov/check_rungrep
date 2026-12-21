@@ -1,6 +1,5 @@
 use crate::cli::Matcher;
 use crate::plugin::Thresholds;
-use humantime::format_duration;
 use std::fmt::{Display, Formatter};
 use std::time::Duration;
 
@@ -13,9 +12,9 @@ impl Display for ExecTime {
     fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
         write!(
             f,
-            "Command ran for {} seconds ({}).{}",
+            "Command ran for {} seconds ({} ms).{}",
             self.time.as_secs_f64(),
-            format_duration(self.time),
+            self.time.as_millis(),
             AlertThresholds {
                 thresholds: self.thresholds.clone()
             }
