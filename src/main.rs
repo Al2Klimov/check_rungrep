@@ -4,6 +4,7 @@ mod cli;
 mod cnt_iter;
 mod plugin;
 mod process;
+mod range;
 mod usage;
 
 use crate::cli::{Condition, Matcher};

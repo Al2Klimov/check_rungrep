@@ -7,5 +7,4 @@ license = "GPL-3.0"
 authors = ["Alexander A. Klimov <a@kli.mov>"]
 
 [dependencies]
-nagios-range = "0.2.5"
 regex = "1.12.4"
