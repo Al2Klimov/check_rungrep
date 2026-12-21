@@ -156,3 +156,42 @@ fn count_literal(haystack: &[u8], needle: &[u8]) -> usize {
 
     count
 }
+
+#[cfg(test)]
+mod tests {
+    use super::count_literal;
+
+    #[test]
+    fn test_count_literal_basic() {
+        assert_eq!(count_literal(b"abcabcabc", b"abc"), 3);
+        assert_eq!(count_literal(b"abcabc", b"c"), 2);
+    }
+
+    #[test]
+    fn test_count_literal_no_match() {
+        assert_eq!(count_literal(b"hello", b"xyz"), 0);
+        assert_eq!(count_literal(b"", b"a"), 0);
+    }
+
+    #[test]
+    fn test_count_literal_non_overlapping() {
+        assert_eq!(count_literal(b"aaaa", b"aa"), 2);
+        assert_eq!(count_literal(b"aaa", b"aa"), 1);
+    }
+
+    #[test]
+    fn test_count_literal_needle_longer_than_haystack() {
+        assert_eq!(count_literal(b"ab", b"abc"), 0);
+    }
+
+    #[test]
+    fn test_count_literal_empty_needle() {
+        assert_eq!(count_literal(b"abc", b""), 4);
+        assert_eq!(count_literal(b"", b""), 1);
+    }
+
+    #[test]
+    fn test_count_literal_at_boundaries() {
+        assert_eq!(count_literal(b"abXab", b"ab"), 2);
+    }
+}
