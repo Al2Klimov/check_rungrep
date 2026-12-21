@@ -27,7 +27,7 @@ pub(crate) enum ParseArgsError {
     EmptyString(ExpectedArg),
     BadUnicode(ExpectedArg, Utf8Error),
     UnknownParam,
-    BadThreshold(ExpectedArg, nagios_range::Error),
+    BadThreshold(ExpectedArg, crate::range::RangeError),
     UnknownMatcher,
     BadRegex(regex::Error),
 }

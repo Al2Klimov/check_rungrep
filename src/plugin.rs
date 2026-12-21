@@ -1,4 +1,4 @@
-use nagios_range::NagiosRange;
+use crate::range::NagiosRange;
 use std::cmp::max;
 use std::collections::BTreeMap;
 use std::fmt::{Display, Formatter};
@@ -121,7 +121,7 @@ impl Display for Check {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use nagios_range::NagiosRange;
+    use crate::range::NagiosRange;
 
     fn no_thresholds() -> Perfdat {
         Perfdat {

@@ -1,7 +1,7 @@
 use crate::cli::{Args, Condition, ExpectedArg, Matcher, ParseArgsError};
 use crate::cnt_iter::CounterIterator;
 use crate::plugin::{Perfdat, Thresholds};
-use nagios_range::NagiosRange;
+use crate::range::NagiosRange;
 use regex::bytes::Regex;
 use std::ffi::OsString;
 
