@@ -36,7 +36,7 @@ jobs:
     runs-on: ${{ matrix.os }}
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - id: rust-version
         run: echo "value=$(grep '^rust-version' Cargo.toml | sed 's/.*\"\([^\"]*\)\".*/\1/')" >> "$GITHUB_OUTPUT"
