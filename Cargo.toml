@@ -6,5 +6,6 @@ rust-version = "1.85.0" # Debian 13
 license = "GPL-3.0"
 authors = ["Alexander A. Klimov <a@kli.mov>"]
 
-[dependencies]
-regex = "1.12.4"
+[build-dependencies]
+bindgen = "0.72.1"
+pkg-config = "0.3"

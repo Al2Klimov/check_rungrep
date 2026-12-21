@@ -71,8 +71,8 @@ impl Display for Matches {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::pcre::Regex;
     use crate::plugin::Thresholds;
-    use regex::bytes::Regex;
     use std::time::Duration;
 
     fn no_thresholds() -> Thresholds {

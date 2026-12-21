@@ -2,6 +2,7 @@ mod alerts;
 mod arg_parser;
 mod cli;
 mod cnt_iter;
+mod pcre;
 mod plugin;
 mod process;
 mod range;
@@ -103,7 +104,7 @@ fn handle_matcher(
 ) {
     let times = match &matcher {
         Matcher::Literal(literal) => count_literal(data.as_slice(), literal),
-        Matcher::RegExp(regexp) => regexp.find_iter(data.as_slice()).count(),
+        Matcher::RegExp(regexp) => regexp.count_matches(data.as_slice()),
     };
 
     check.add(
